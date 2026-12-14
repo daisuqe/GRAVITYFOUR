@@ -1,0 +1,17 @@
+{
+  "name": "GRAVITY FOUR",
+  "short_name": "GRAVITY FOUR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#050a0b",
+  "theme_color": "#050a0b",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

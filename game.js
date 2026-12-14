@@ -1457,6 +1457,8 @@
     byId('history-back').addEventListener('click',()=>{
       byId('history-view').hidden=true;byId('menu').hidden=false;renderDailyHeader();
     });
+    // Offline play: store the game files after the first visit (only when served over http/https).
+    if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
     // App list button on the title screen: confirm before leaving for the app list.
     const APPS_ICON=[
       '......###...###.',

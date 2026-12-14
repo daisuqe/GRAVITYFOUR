@@ -8,7 +8,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="GRAVITY FOUR">
   <title>HOW TO PLAY — GRAVITY FOUR</title>
   <script>try{if(localStorage.getItem('gravityfour-lang')==='en')document.documentElement.lang='en';}catch{}</script>
@@ -101,6 +103,7 @@
 <script src="audio.js?v=8"></script>
 <script>
   window.GravityFourAudio.setMusic('bracket');
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
   document.getElementById('help-lang').addEventListener('click',()=>{
     const lang=document.documentElement.lang==='en'?'ja':'en';
     document.documentElement.lang=lang;
