@@ -3,7 +3,7 @@
 // offline, the stored copy is served. Only same-origin GET requests are handled.
 const CACHE = 'gravityfour-offline-v1';
 
-// Files stored on the first visit. Regenerate with `python data/build_sw.py` after adding files.
+// Files stored on the first visit. Regenerate with `python _work/build_sw.py` after adding files.
 // BEGIN ASSETS
 const ASSETS = [
   "./",
