@@ -1177,3 +1177,15 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="ja"] { displ
   /* Very narrow phones: tucked into the corner so it clears the title crystal. */
   .apps-button { top: max(4px, env(safe-area-inset-top)); right: -5px; }
 }
+
+/* Offline mode switch at the bottom of the help page (off by default, green when on). */
+.help-offline { margin-top: 34px; }
+.help-offline p { margin: 0 0 14px; }
+.offline-row { display: flex; align-items: center; gap: 14px; }
+.offline-label { color: #d8ffe8; font: 20px yodaka, monospace; }
+.slide-switch { position: relative; flex: none; width: 58px; height: 32px; padding: 0; border: 2px solid #3f6b56; border-radius: 16px; background: #0d1e15; cursor: pointer; transition: background .2s, border-color .2s; }
+.slide-knob { position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #7d9c8c; transition: transform .2s, background .2s; }
+.slide-switch[aria-checked="true"] { border-color: #6dffb0; background: #2fbf74; box-shadow: 0 0 12px #38ec9255; }
+.slide-switch[aria-checked="true"] .slide-knob { transform: translateX(26px); background: #f0fff6; }
+.slide-switch:focus-visible { outline: 2px solid #d4ffe4; outline-offset: 3px; }
+.slide-switch:disabled { opacity: .4; cursor: not-allowed; }

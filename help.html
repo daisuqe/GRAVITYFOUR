@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="GRAVITY FOUR">
   <title>HOW TO PLAY — GRAVITY FOUR</title>
   <script>try{if(localStorage.getItem('gravityfour-lang')==='en')document.documentElement.lang='en';}catch{}</script>
-  <link rel="stylesheet" href="style.css?v=52">
+  <link rel="stylesheet" href="style.css?v=53">
 </head>
 <body>
   <main class="help-page">
@@ -99,15 +99,28 @@
 </section>
     </div>
     <a class="help-button help-bottom" href="index.html">BACK TO GAME</a>
+    <section class="help-section help-offline">
+      <p data-lang="ja">・下のオフラインモードスイッチをオンにすると電波の届かない場所でも遊べます</p>
+      <p data-lang="en">• Turn on the offline mode switch below to play even where there is no signal.</p>
+      <div class="offline-row"><span class="offline-label" id="offline-label"><span data-lang="ja">オフラインモード：</span><span data-lang="en">OFFLINE MODE:</span></span><button class="slide-switch" id="offline-switch" type="button" role="switch" aria-checked="false" aria-labelledby="offline-label"><span class="slide-knob" aria-hidden="true"></span></button></div>
+    </section>
 </main>
 <script src="audio.js?v=8"></script>
+<script src="offline.js?v=1"></script>
 <script>
   window.GravityFourAudio.setMusic('bracket');
-  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
   document.getElementById('help-lang').addEventListener('click',()=>{
     const lang=document.documentElement.lang==='en'?'ja':'en';
     document.documentElement.lang=lang;
     try{localStorage.setItem('gravityfour-lang',lang);}catch{}
+  });
+  const offlineSwitch=document.getElementById('offline-switch'),offline=window.GravityFourOffline;
+  offlineSwitch.setAttribute('aria-checked',String(offline.enabled()));
+  offlineSwitch.disabled=!offline.supported;
+  offlineSwitch.addEventListener('click',()=>{
+    const on=offlineSwitch.getAttribute('aria-checked')!=='true';
+    offlineSwitch.setAttribute('aria-checked',String(on));
+    offline.set(on);
   });
 </script>
 </body>

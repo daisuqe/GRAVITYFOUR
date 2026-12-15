@@ -17,6 +17,7 @@ const ASSETS = [
   "characters.js",
   "daily-cups.js",
   "game.js",
+  "offline.js",
   "player.js",
   "voice.js",
   "apple-touch-icon.png",
